@@ -1,0 +1,11 @@
+{
+  "name": "StudyMate AI",
+  "short_name": "StudyMate",
+  "description": "Your competitive exam learning companion",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f8fc",
+  "theme_color": "#6d5dfc",
+  "icons": []
+}
