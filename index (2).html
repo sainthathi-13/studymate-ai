@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d5dfc">
+  <meta name="description" content="StudyMate AI - your competitive exam learning companion">
+  <title>StudyMate AI | Learn smarter</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="StudyMate AI home">
+        <span class="brand-mark">S</span><span>StudyMate<span class="brand-ai"> AI</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-page="library"><span>▶</span> Video library</button>
+        <button class="nav-item" data-page="assistant"><span>✧</span> AI study buddy <i class="tiny-dot"></i></button>
+        <button class="nav-item" data-page="planner"><span>☑</span> Study planner</button>
+        <button class="nav-item" data-page="tests"><span>▤</span> Practice tests</button>
+      </nav>
+      <div class="side-label side-label-bottom">YOUR SPACE</div>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Small steps. Big results.</strong>
+        <p>Your next chapter is one study session away.</p>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> Offline-ready workspace</div>
+    </aside>
+
+    <button type="button" id="menuOverlay" class="menu-overlay" aria-label="Close menu" hidden></button>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="currentSection">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="today-pill" id="todayLabel"></span>
+          <button class="avatar" title="Student profile">S</button>
+        </div>
+      </header>
+
+      <section class="page active-page" id="dashboardPage">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">YOUR LEARNING SPACE ✦</div>
+            <h1>Good to see you, <span class="gradient-text">Learner!</span></h1>
+            <p class="muted">Make today count. Your goals are waiting for you.</p>
+          </div>
+          <button class="primary-btn" data-go="library">＋ Explore lessons</button>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="hero-kicker">YOUR NEXT MILESTONE</span>
+            <h2>Prepare with purpose.<br><em>Progress with confidence.</em></h2>
+            <p>One focused session today brings your exam goal closer.</p>
+            <button class="hero-btn" data-go="planner">Plan my study day <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="book-emoji">📚</div><div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+            <div class="floating-tag">FOCUS MODE <b>ON</b></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon lavender">✓</span></div><strong id="completedCount">0</strong><small>Keep your streak going</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Saved lessons</span><span class="stat-icon peach">▶</span></div><strong id="videoCount">0</strong><small>Your personal library</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Study tasks left</span><span class="stat-icon mint">◷</span></div><strong id="pendingCount">0</strong><small>You've got this</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><h3>Continue learning</h3><p>Pick up where you left off</p></div><button class="text-btn" data-go="library">View library →</button></div>
+            <div id="recentVideos" class="recent-list"><div class="empty-state compact">Your saved lessons will appear here.</div></div>
+          </section>
+          <section class="panel progress-panel">
+            <div class="panel-heading"><div><h3>Today's focus</h3><p>A little progress every day</p></div><span class="round-star">✦</span></div>
+            <div class="progress-number"><strong id="focusPercent">0%</strong><span>tasks completed</span></div>
+            <div class="progress-track"><div id="focusBar" class="progress-fill"></div></div>
+            <p class="focus-tip">“Consistency is more powerful than intensity.”</p>
+            <button class="outline-btn full-btn" data-go="planner">Open study planner</button>
+          </section>
+        </div>
+        <div class="quote-strip"><span>✧</span><div><strong>A reminder for you</strong><p>You don't have to finish everything today. Just take the next step.</p></div></div>
+      </section>
+
+      <section class="page" id="libraryPage">
+        <div class="page-heading"><div><div class="eyebrow">LEARN AT YOUR PACE</div><h1>Video library</h1><p class="muted">Keep your lessons organised, all in one place.</p></div><button class="primary-btn" id="uploadBtn">＋ Add a lesson</button></div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="videoSearch" placeholder="Search lessons or subjects..."></label>
+          <select id="examFilter" aria-label="Filter by exam"><option value="all">All exams</option><option>TNPSC</option><option>UPSC</option><option>SSC</option><option>Banking</option><option>Railway</option><option>Other</option></select>
+        </div>
+        <div class="upload-hint"><span>☁</span><div><strong>Your personal lesson shelf</strong><p>Choose a video from your device. It stays in this browser on this device.</p></div></div>
+        <div id="videoGrid" class="video-grid"><div class="empty-state">No lessons yet. Add your first study video to get started.</div></div>
+      </section>
+
+      <section class="page" id="assistantPage">
+        <div class="page-heading"><div><div class="eyebrow">THINK IT THROUGH</div><h1>AI study buddy</h1><p class="muted">Ask questions, revise concepts and make a study plan.</p></div><span class="online-chip"><i></i> Study assistant demo</span></div>
+        <div class="chat-layout">
+          <div class="chat-main panel">
+            <div class="chat-header"><div class="bot-avatar">✧</div><div><strong>StudyMate Assistant</strong><small>Friendly learning support · Offline demo mode</small></div><button id="clearChat" class="icon-btn" title="Clear chat">↻</button></div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="message assistant"><div class="message-avatar">✧</div><div class="bubble"><strong>Hey, learner! 👋</strong><br>I'm your StudyMate study buddy. Ask me to explain a topic, create revision questions, or help plan your preparation. Add a lesson in your library and I can use its title and notes to help you revise.</div></div>
+            </div>
+            <div class="suggestions"><button class="suggestion">Explain the Indian Constitution</button><button class="suggestion">Give me a 3-step study plan</button><button class="suggestion">Create 5 revision questions</button></div>
+            <form id="chatForm" class="chat-compose"><input id="chatInput" autocomplete="off" placeholder="Ask your study question..." required><button class="send-btn" aria-label="Send message">➤</button></form>
+            <p class="chat-disclaimer">Demo assistant: answers are generated from built-in study guidance and your saved lesson notes, not a live AI model.</p>
+          </div>
+          <aside class="chat-side panel"><div class="side-orb">✧</div><h3>Study smarter</h3><p>Try asking a clear question. Include your exam and topic for a more useful response.</p><div class="tip-box"><strong>Quick tip</strong><p>After adding a lesson, include its key points in the notes field. Your study buddy can search those notes while offline.</p></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="plannerPage">
+        <div class="page-heading"><div><div class="eyebrow">MAKE TODAY COUNT</div><h1>Study planner</h1><p class="muted">Turn your goals into small, achievable tasks.</p></div><span class="date-card" id="plannerDate"></span></div>
+        <div class="planner-layout">
+          <section class="panel task-panel"><div class="panel-heading"><div><h3>My tasks</h3><p id="taskSubtitle">Your daily checklist</p></div><span class="task-count" id="taskCount">0 tasks</span></div>
+            <form id="taskForm" class="task-form"><input id="taskInput" placeholder="What do you want to study?" required><input id="taskDate" type="date" aria-label="Due date"><button class="primary-btn">Add task</button></form>
+            <div class="task-filters"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="active">Pending</button><button class="filter-btn" data-filter="done">Completed</button></div>
+            <div id="taskList" class="task-list"><div class="empty-state compact">No tasks yet. Add your first study goal above.</div></div>
+          </section>
+          <aside class="panel planner-quote"><div class="quote-mark">“</div><h3>Discipline is choosing what you want most over what you want now.</h3><p>Show up for your future self.</p><div class="mini-illustration">🪴</div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="testsPage">
+        <div class="page-heading"><div><div class="eyebrow">CHECK YOUR KNOWLEDGE</div><h1>Practice tests</h1><p class="muted">A quick practice round to strengthen your basics.</p></div><span class="test-badge">5 questions · General studies</span></div>
+        <div class="quiz-wrap panel" id="quizWrap">
+          <div class="quiz-intro"><div class="quiz-icon">✎</div><h2>Ready for a quick challenge?</h2><p>Try these five general knowledge questions. Your score appears at the end.</p><button class="primary-btn" id="startQuiz">Start practice test →</button></div>
+        </div>
+      </section>
+
+      <footer class="app-footer">Made for curious minds <span>✦</span> StudyMate AI <span class="footer-local">Your learning data stays in this browser</span></footer>
+    </main>
+  </div>
+
+  <dialog id="uploadDialog" class="modal">
+    <form id="uploadForm" class="modal-card">
+      <div class="modal-heading"><div><div class="eyebrow">GROW YOUR LIBRARY</div><h2>Add a study lesson</h2></div><button type="button" class="icon-btn" id="closeUpload">✕</button></div>
+      <label>Lesson title<input name="title" required placeholder="e.g. Fundamental Rights explained"></label>
+      <div class="form-row"><label>Exam<select name="exam"><option>TNPSC</option><option>UPSC</option><option>SSC</option><option>Banking</option><option>Railway</option><option>Other</option></select></label><label>Subject<input name="subject" required placeholder="e.g. Polity"></label></div>
+      <label>Short description<textarea name="description" rows="2" placeholder="What will students learn?"></textarea></label>
+      <label>Lesson notes for the study buddy<textarea name="notes" rows="3" placeholder="Paste key points or a transcript here..."></textarea></label>
+      <label class="file-drop"><span>⇧</span><strong>Choose a video file</strong><small>MP4, WebM or MOV · Stored in this browser</small><input type="file" name="video" accept="video/*,.mp4,.webm,.mov,.m4v" required></label>
+      <p id="uploadStatus" role="status" aria-live="polite"></p><p class="form-help">Large videos may exceed your browser's storage quota. This prototype stores files locally on this device only.</p>
+      <button class="primary-btn full-btn">Save lesson to my library</button>
+    </form>
+  </dialog>
+
+  <dialog id="videoDialog" class="modal video-modal"><div class="modal-card"><div class="modal-heading"><div><div class="eyebrow">YOUR LESSON</div><h2 id="playerTitle">Lesson</h2></div><button class="icon-btn" id="closePlayer">✕</button></div><video id="videoPlayer" controls playsinline preload="metadata"></video><p id="playerStatus" role="status"></p><p id="playerDescription" class="muted"></p><div class="player-actions"><button class="outline-btn" id="downloadVideo">↓ Download video</button><button class="primary-btn" id="askAboutVideo">Ask study buddy ✧</button></div></div></dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js?v=2"></script>
+
+</body>
+</html>
